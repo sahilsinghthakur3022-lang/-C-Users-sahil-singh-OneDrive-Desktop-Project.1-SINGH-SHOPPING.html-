@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Trends | Fashion Point </title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+     rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+
+    <style>
+        /* Global Reset & Typography */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: white;
+            color: black;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background-color:whitesmoke;
+            border-bottom: 1px solid white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: red;
+        }
+
+        .cart-icon {
+            font-size: 18px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        /* Hero Banner Section */
+        .hero {
+            height: 70vh;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.4)), url('https://unsplash.com') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+
+        .hero-btn {
+            background-color: white;
+            color: blanchedalmond;
+            padding: 12px 35px;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .hero-btn:hover {
+            background-color: #111111;
+            color: #ffffff;
+        }
+
+        /* Product Section */
+        .container {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 40px;
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 50px;
+            height: 2px;
+            background-color: #ff4757;
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: #ffffff;
+            border: 1px solid #f0f0f0;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .product-category {
+            font-size: 12px;
+            color: #888888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .product-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .product-price {
+            font-size: 16px;
+            color: #ff4757;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .add-to-cart {
+            display: inline-block;
+            width: 100%;
+            padding: 10px 0;
+            background-color: #111111;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background-color: #ff4757;
+        }
+
+        /* Footer Section */
+        footer {
+            background-color: #111111;
+            color: #ffffff;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 80px;
+            font-size: 14px;
+        }
+
+        footer p {
+            color: #aaaaaa;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 768px) {
+            .navbar { padding: 15px 5%; }
+            .nav-links { display: none; } /* Simplified for mobile layout */
+            .hero h1 { font-size: 32px; }
+            .hero p { font-size: 15px; }
+        }
+        /* Container layout using Flexbox */
+form {
+  display: flex;
+  max-width: 400px;
+  margin: 20px auto;
+}
+
+/* Style the text input field */
+input[type="search"] {
+  flex-grow: 1;
+  padding: 10px 15px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-right: none;
+  border-radius: 4px 0 0 4px;
+  outline: none;
+}
+
+/* Style the submit button */
+button {
+  padding: 10px 20px;
+  font-size: 16px;
+  background-color: #007BFF;
+  color: white;
+  border: 1px solid #007BFF;
+  border-radius: 0 4px 4px 0;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+/* Hide label visually but keep it accessible for screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+    </style>
+</head>
+<body>
+    <form action ="http://127.0.0.1:5500/project1.html" method="GET" target="_blank">
+
+    <search>
+  <form id="searchForm">
+    <label for="siteSearch" class="visually-hidden">Search the site:</label>
+    <input 
+      type="search" 
+      id="siteSearch" 
+      name="Singh brands" 
+      placeholder="Search..." 
+      required
+    >
+    <button type="submit">Search</button>
+  </form>
+</search>
+
+    <audio id="typing-sound" src="sound.mp3"></audio>
+   
+
+    <!-- Header & Navigation -->
+    <header class="navbar">
+        <div class="logo">Singh brands</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#shop">Shop</a></li>
+            <li><a href="#women">👗women</a></li>
+            <li><a href="#men">🧥men</a></li>
+            <li><a href="#sale">Sale</a></li>
+        </ul>
+        <div class="cart-icon">🛒 Shopping Cart</div>
+    </header>
+
+    <!-- Main Hero Banner Section -->
+    <section class="hero">
+        ,<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHXXwwCmtvdZXAi7cMIYSniHqEbxw9HIzrc3V7xmGzqQ&s=10" alt="SINGH Brands" srcset="">
+        <h1>Elevate Your Wardrobe</h1>
+        <p>Discover the latest premium apparel designed to blend everyday comfort with timeless, modern style statements.</p>
+        <a href="#" class="hero-btn">Shop New Arrivals</a>
+    </section>
+
+    <!-- Main Content Container -->
+    <main class="container">
+        <h2 class="section-title">Featured Collections</h2>
+        
+        <!-- Product Grid Layout -->
+        <div class="product-grid">
+            
+            <!-- Product Item 1 -->
+            <article class="product-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZ13ZmGu7PS9H8ipSBI8jRbX7uXqw9mlhCan-73GDp8w&s=10https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZ13ZmGu7PS9H8ipSBI8jRbX7uXqw9mlhCan-73GDp8w&s=10" alt="Classic Trench Coat" class="product-image">
+                <div class="product-info">
+                    <div class="product-category">Outerwear</div>
+                    <h3 class="product-title">Classic Trench Coat</h3>
+                    <div class="product-price">$129.00</div>
+                    <a href="#" class="add-to-cart">Add to Cart</a>
+                </div>
+            </article>
+
+            <!-- Product Item 2 -->
+            <article class="product-card">
+                <img src="https://th.bing.com/th/id/OIP.2fQIsDZbzw12eaKt5KE4XgHaL2?w=197&h=316&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Minimalist Linen Shirt" class="product-image">
+                <div class="product-info">
+                    <div class="product-category">Shirts</div>
+                    <h3 class="product-title">Minimalist Linen Shirt</h3>
+                    <div class="product-price">$59.00</div>
+                    <a href="#" class="add-to-cart">Add to Cart</a>
+                </div>
+            </article>
+
+            <!-- Product Item 3 -->
+            <article class="product-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQAR-dJtmjgW0ul4gF5mJrmBf_jfQyT24KV_fI9LHjEFA&s=10" alt="Urban Knit Sweater" class="product-image">
+                <div class="product-info">
+                    <div class="product-category">Knitwear</div>
+                    <h3 class="product-title">Urban Knit Sweater</h3>
+                    <div class="product-price">$79.00</div>
+                    <a href="#" class="add-to-cart">Add to Cart</a>
+                </div>
+            </article>
+
+            <!-- Product Item 4 -->
+            <article class="product-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFBYH9-IOzbuJmEmIkbfjmmKCiltQPC_SRnxRdrdiYxQ&s=10" alt="Premium Denim Jeans"class="product-image">
+                <div class="product-info">
+                    <div class="product-category">Jeans</div>
+                    <h3 class="product-title">Premium Denim Jeans</h3>
+                    <div class="product-price">$89.00</div>
+                    <a href="#" class="add-to-cart">Add to Cart</a>
+                </div>
+            </article>
+            <!-- Product Item 5 -->
+            <article class="product-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyuMfRQHHHdPMEfash4LTPRM0bIpe0bQvKrg53d6g4Tw&s=10" alt="premium white shirt" class="product-image">
+                <div class="product-info">
+                <div class="product-category">white shirt</div>
+                <h3 class="product-title">premium cotton white shirt</h3>
+                <div class="product-price">$75.00</div>
+                <a href="#"class="add-to-cart">Add to Cart</a>
+                </div>
+            </article>
+            <!-- Product Item 6 -->
+            <article class="product-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdWY8Fv4oxjdYT2N2kHexI0BjemEp4Bfb2hNbLxdZYeg&s" alt="premium polo t. shirt" class="product-image">
+                <div class="product-info">
+                <div class="product-category">T.Shirts</div>
+                <h3 class="product-title">premium polo t.shirt</h3>
+                <div class="product-price">$75.00</div>
+                <a href="#"class="add-to-cart">Add to Cart</a>
+                </div>
+            </article>
+            <!-- Product Item 7 -->
+            <article class="product-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRf0KXmXk7ewKjNYh_IuQq0iQP6fj_kFGsv5T7JHu2s5Q&s=10" alt="premium Cargoes" class="product-image">
+                <div class="product-info">
+                <div class="product-category">Cargoes</div>
+                <h3 class="product-title">premium Cargoes</h3>
+                <div class="product-price">$130.00</div>
+                <a href="#"class="add-to-cart">Add to Cart</a>
+                </div>
+            </article>
+            <!-- Product Item 8 -->
+            <article class="product-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFpWmHHr8JIXw9z2suzUmAkt5l8KkWwNMWWAH2LquGkQ&s=10" alt="premium gYM T.shirt" class="product-image">
+                <div class="product-info">
+                <div class="product-category">Gym T.shirts</div>
+                <h3 class="product-title">premium Gym T.shirt</h3>
+                <div class="product-price">$75.00</div>
+                <a href="#"class="add-to-cart">Add to Cart</a>
+                </div>
+            </article>
+            <!-- Product Item 9 -->
+            <article class="product-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSO6JGvgJI_R1ha88jIpI64ujp3jrMgHxddiS3Y4_WXAw&s=10" alt="premium Rajputi blezzer" class="product-image">
+                <div class="product-info">
+                <div class="product-category">Rajputi blezzer</div>
+                <h3 class="product-title">premium Rajputi blezzer</h3>
+                <div class="product-price">$1250.00</div>
+                <a href="#"class="add-to-cart">Add to Cart</a>
+                </div>
+            </article>
+            <!-- Product Item 10 -->
+            <article class="product-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXPRpgJWbCO34lxXnp1BcQGZaS-Y165NMM-Ga1ssYh8A&s=10" alt="premium Rajputi Poshak" class="product-image">
+                <div class="product-info">
+                <div class="product-category">Rajputi Poshak</div>
+                <h3 class="product-title">premium Rajputi Poshak</h3>
+                <div class="product-price">$115.00</div>
+                <a href="#"class="add-to-cart">Add to Cart</a>
+                </div>
+            </article>
+            <!-- Product Item 11 -->
+            <article class="product-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6s-e4ApXz3wHu0cC6sxk7cCMG6p2diuCgybCn0d9GHQ&s=10" alt="premium kurta set" class="product-image">
+                <div class="product-info">
+                <div class="product-category">kurta Set</div>
+                <h3 class="product-title">premium kurta set</h3>
+                <div class="product-price">$145.00</div>
+                <a href="#"class="add-to-cart">Add to Cart</a>
+                </div>
+            </article>
+            <!-- Product Item 12 -->
+            <article class="product-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS6CotKs8M55eF0hTKW0GQvG5LeYKOFNbfkec4NJwfYMQ&s=10" alt="Titan – Timeless Indian Craftsmanship" class="product-image">
+                <div class="product-info">
+                <div class="product-category">Titan Watch</div>
+                <h3 class="product-title">Titan – Timeless Indian Craftsmanship</h3>
+                <div class="product-price">$1850.00</div>
+                <a href="#"class="add-to-cart">Add to Cart</a>
+                </div>
+            </article>
+            <!-- Product Item 13 -->
+            <article class="product-card">
+                <img src="https://cdn.shopify.com/s/files/1/0595/5053/1637/files/124.2_86e526a8-8eaa-447a-9cd0-ecba9953fca9.jpg?v=1739432932" alt="Rado – Swiss Precision with a Modern Edge" class="product-image">
+                <div class="product-info">
+                <div class="product-category">Rado Watch</div>
+                <h3 class="product-title">Rado – Swiss Precision with a Modern Edge</h3>
+                <div class="product-price">$1490.00</div>
+                <a href="#"class="add-to-cart">Add to Cart</a>
+                </div>
+            </article>
+            <!-- Product Item 14 -->
+            <article class="product-card">
+                <img src="https://cdn.shopify.com/s/files/1/0595/5053/1637/files/MP000000019481450_658Wx734H_202309282352083_65b54408-a3f1-4f5d-bad0-7584912f0f11.jpg?v=1739433403" alt="Fossil – Where Classic Meets Contemporary" class="product-image">
+                <div class="product-info">
+                <div class="product-category">Fossil Watch </div>
+                <h3 class="product-title">Fossil – Where Classic Meets Contemporary</h3>
+                <div class="product-price">$5645.00</div>
+                <a href="#"class="add-to-cart">Add to Cart</a>
+                </div>
+            </article>
+            <!-- Product Item 15 -->
+            <article class="product-card">
+                <img src="https://cdn.shopify.com/s/files/1/0595/5053/1637/files/Untitleddesign-2023-08-10T232004.591_07db501e-c2fb-4089-994c-5e33008d2010.png?v=1739433624" alt="Tissot – Swiss Excellence with Versatile Style" class="product-image">
+                <div class="product-info">
+                <div class="product-category">Tissot Watch</div>
+                <h3 class="product-title">Tissot – Swiss Excellence with Versatile Style</h3>
+                <div class="product-price">$145.00</div>
+                <a href="#"class="add-to-cart">Add to Cart</a>
+                </div>
+            </article>
+            <!-- Product Item 16 -->
+            <article class="product-card">
+                <img src="https://cdn.shopify.com/s/files/1/0595/5053/1637/files/Diesel_Mega_Chief_480x480.jpg?v=1731171710" alt="Diesel – Bold Statements with Industrial Appeal" class="product-image">
+                <div class="product-info">
+                <div class="product-category">Diesel Watch</div>
+                <h3 class="product-title">Diesel – Bold Statements with Industrial Appeal</h3>
+                <div class="product-price">$1995.00</div>
+                <a href="#"class="add-to-cart">Add to Cart</a>
+                </div>
+            </article>
+            <!-- Product Item 17 -->
+            <article class="product-card">
+                <img src="https://funkytradition.com/cdn/shop/files/0_Fashion-Sunglasses-Men-Women-Brand-Design-Retro-Sun-Glasses-Gafas-De-Sol-UV400-Shades-Eyewear_bbb61120-4432-40cd-baf5-5ee7e4d695ab.jpg?crop=center&height=800&v=1723513212&width=800" alt="Brand: Funkytraditiont" class="product-image">
+                <div class="product-info">
+                <div class="product-category">Sun-glasses</div>
+                <h3 class="product-title">Brand: Funkytradition</h3>
+                <div class="product-price">$145.00</div>
+                <a href="#"class="add-to-cart">Add to Cart</a>
+                </div>
+            </article>
+            <!-- Product Item 18 -->
+            <article class="product-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSCm7qUNUm61Fex8IzzNyAVsqI-D4PzdXTg_xJrgC0N2g&s=10" alt="Asian mexico-11 sneaker " class="product-image">
+                <div class="product-info">
+                <div class="product-category">sneaker</div>
+                <h3 class="product-title">Asian mexico-11 sneakert</h3>
+                <div class="product-price">$195.00</div>
+                <a href="#"class="add-to-cart">Add to Cart</a>
+                </div>
+            </article>
+            <!-- Product Item 19 -->
+            <article class="product-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRysIFBHRnuMouxDV-Nh4jXtiykfLQztZiOtEgDl6crzg&s=10" alt="Black Casual Sneakers" class="product-image">
+                <div class="product-info">
+                <div class="product-category"> Sneakers</div>
+                <h3 class="product-title">Men's Black Casual Sneakers</h3>
+                <div class="product-price">$995.00</div>
+                <a href="#"class="add-to-cart">Add to Cart</a>
+                </div>
+            </article>
+            <!-- Product Item 20 -->
+            <article class="product-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQISwOIIQsJKkcrUUquzJ3Pdy4XxHeYZbUxElRmUYc50A&s=10" alt="bugatti Trevor White Comfort Sneakers EURO" class="product-image">
+                <div class="product-info">
+                <div class="product-category">sneaker</div>
+                <h3 class="product-title">bugatti Trevor White Comfort Sneakers EURO</h3>
+                <div class="product-price">$1498.00</div>
+                <a href="#"class="add-to-cart">Add to Cart</a>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <!-- Footer Section -->
+    <footer>
+        <p>&copy; 2026 Singh Brands. All rights reserved.</p>
+    </footer>
+
+      <script>
+        // Initialize audio file
+        const clickSound = new Audio('sound.mp3');
+
+        // Listen for clicks globally
+        window.addEventListener('click', (event) => {
+            
+            // OPTIONAL: Skip sound if user clicks inside a text box or inputs
+            const tagName = event.target.tagName.toLowerCase();
+            if (tagName === 'input' || tagName === 'textarea' || event.target.isContentEditable) {
+                return; 
+            }
+
+            // Rewind sound file for instant rapid clicks
+            clickSound.currentTime = 0;
+
+            // Play sound and safely catch browser restriction blocks
+            clickSound.play().catch(error => {
+                console.warn("Audio playback paused until first user interaction:", error);
+            });
+        });
+    </script>
+
+</body>
+</html>
